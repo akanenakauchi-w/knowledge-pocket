@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Pocket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Knowledge Pocket</h1>
+    <p class="subtitle">アイデアや気づきをタグと検索で整理する</p>
+  </header>
+
+  <form class="add-note-form" id="add-note-form">
+    <input type="text" id="note-title" placeholder="タイトル(任意)" autocomplete="off">
+    <textarea id="note-content" placeholder="自分の考えやメモ(任意) — 知見を見てから書いてもOK" rows="3"></textarea>
+    <input type="url" id="note-url" placeholder="参照記事URL(任意)" autocomplete="off">
+
+    <div class="insight-builder">
+      <div class="insight-builder-row">
+        <select id="insight-type">
+          <option value="insight">知見</option>
+          <option value="realization">気づき</option>
+          <option value="takeaway">得られたこと</option>
+        </select>
+        <input type="text" id="insight-text" placeholder="内容を入力して「追加」…">
+        <button type="button" id="insight-add-btn">追加</button>
+      </div>
+      <div class="insight-pending-list" id="insight-pending-list"></div>
+    </div>
+
+    <input type="text" id="note-tags" placeholder="タグをカンマ区切りで (例: idea, work)" autocomplete="off">
+    <button type="submit">追加</button>
+  </form>
+
+  <div class="toolbar">
+    <input type="search" id="search-input" placeholder="キーワードで検索…" autocomplete="off">
+    <div class="tag-filters" id="tag-filters"></div>
+  </div>
+
+  <div class="notes-meta">
+    <span id="notes-count"></span>
+    <div class="notes-meta-actions">
+      <button id="report-btn" class="link-btn">レポートを作成</button>
+      <button id="clear-filters" class="link-btn" hidden>絞り込みを解除</button>
+    </div>
+  </div>
+
+  <div class="report-panel" id="report-panel" hidden>
+    <div class="report-panel-header">
+      <strong>レポートプレビュー</strong>
+      <button type="button" id="report-close-btn" class="icon-btn" title="閉じる">✕</button>
+    </div>
+    <p class="report-panel-note">現在の検索・タグ絞り込みの結果を対象にMarkdownを生成します。</p>
+    <textarea id="report-output" rows="12" readonly></textarea>
+    <div class="report-panel-actions">
+      <button type="button" id="report-copy-btn">クリップボードにコピー</button>
+      <button type="button" id="report-download-btn">.mdでダウンロード</button>
+      <button type="button" id="report-download-html-btn">.htmlでダウンロード</button>
+    </div>
+  </div>
+
+  <div class="notes-list" id="notes-list"></div>
+
+  <p class="empty-state" id="empty-state" hidden>まだノートがありません。上のフォームから追加してください。</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

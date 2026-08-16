@@ -1,0 +1,581 @@
+:root {
+  /* --- DADS (デジタル庁デザインシステム) トークン --- */
+  --color-blue-50: #e8f1fe;
+  --color-blue-100: #d9e6ff;
+  --color-blue-200: #c5d7fb;
+  --color-blue-300: #9db7f9;
+  --color-blue-800: #0031d8;
+  --color-blue-900: #0017c1;
+  --color-blue-1000: #00118f;
+  --color-blue-1200: #000060;
+
+  --color-gray-50: #f2f2f2;
+  --color-gray-100: #e6e6e6;
+  --color-gray-200: #ccc;
+  --color-gray-300: #b3b3b3;
+  --color-gray-420: #949494;
+  --color-gray-536: #767676;
+  --color-gray-600: #666;
+  --color-gray-700: #4d4d4d;
+  --color-gray-800: #333;
+  --color-gray-900: #1a1a1a;
+  --color-white: #fff;
+  --color-black: #000;
+
+  --color-cyan-100: #c8f8ff;
+  --color-cyan-800: #008299;
+  --color-cyan-900: #006f83;
+  --color-purple-100: #ecddff;
+  --color-purple-800: #5c10be;
+  --color-purple-900: #5109ad;
+  --color-green-100: #c2e5d1;
+
+  --color-success-1: #259d63;
+  --color-success-2: #197a4b;
+  --color-error-1: #ec0000;
+  --color-error-2: #ce0000;
+  --color-warning-1: #fb5b01;
+  --color-warning-2: #c74700;
+  --color-focus-yellow: #ffd43d;
+
+  --color-link: var(--color-blue-1000);
+  --color-link-visited: #8b008b;
+
+  --font-family-sans: 'Noto Sans JP', 'Noto Sans', sans-serif;
+  --font-family-mono: 'Noto Sans Mono', monospace;
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+
+  --elevation-1: 0 2px 8px 1px rgba(0, 0, 0, 0.1), 0 1px 5px 0 rgba(0, 0, 0, 0.3);
+  --elevation-2: 0 2px 12px 2px rgba(0, 0, 0, 0.1), 0 1px 6px 0 rgba(0, 0, 0, 0.3);
+
+  /* --- このアプリでの適用 --- */
+  --bg: var(--color-gray-50);
+  --card-bg: var(--color-white);
+  --text: var(--color-gray-900);
+  --text-muted: var(--color-gray-700);
+  --border: var(--color-gray-300);
+  --accent: var(--color-blue-900);
+  --accent-hover: var(--color-blue-1000);
+  --accent-active: var(--color-blue-1200);
+  --accent-soft: var(--color-blue-50);
+  --accent-fill: var(--color-blue-900);
+  --accent-fill-hover: var(--color-blue-1000);
+  --accent-fill-active: var(--color-blue-1200);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans), -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  padding: 24px 16px 64px;
+}
+
+.app {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+/* --- フォーカスリング（DADS: 黒4pxアウトライン + 黄色2pxリングの二重構造。変更不可） --- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 4px solid var(--color-black);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-focus-yellow);
+  border-radius: var(--radius-xs);
+}
+
+.add-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--elevation-1);
+}
+
+.add-note-form input,
+.add-note-form textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-gray-600);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+  resize: vertical;
+}
+
+.add-note-form button[type="submit"] {
+  align-self: flex-end;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border: 4px double rgba(0, 0, 0, 0);
+  border-radius: var(--radius-md);
+  background: var(--accent-fill);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-note-form button[type="submit"]:hover {
+  background: var(--accent-fill-hover);
+}
+
+.add-note-form button[type="submit"]:active {
+  background: var(--accent-fill-active);
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-gray-600);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.tag-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag-chip {
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-gray-536);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.tag-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tag-chip.active {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--color-white);
+}
+
+.notes-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.notes-meta-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  padding: 0;
+}
+
+.link-btn:hover {
+  color: var(--accent-hover);
+}
+
+.report-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--elevation-1);
+}
+
+.report-panel[hidden] {
+  display: none;
+}
+
+.report-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.report-panel-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+#report-output {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-gray-600);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-family-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  resize: vertical;
+}
+
+.report-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.report-panel-actions button {
+  min-height: 2.25rem;
+  padding: 0.125rem 0.875rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--card-bg);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.report-panel-actions button:hover {
+  background: var(--accent-soft);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.note-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+}
+
+.note-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.note-title {
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.note-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  padding: 4px 6px;
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.note-content {
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.note-source {
+  display: inline-block;
+  margin: -4px 0 12px;
+  font-size: 0.8125rem;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  word-break: break-all;
+}
+
+.note-source:hover {
+  color: var(--accent-hover);
+}
+
+.note-insights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.note-insight-item {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.insight-badge {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.insight-badge.type-insight {
+  background: var(--color-cyan-100);
+  color: var(--color-cyan-900);
+}
+
+.insight-badge.type-realization {
+  background: var(--color-purple-100);
+  color: var(--color-purple-900);
+}
+
+.insight-badge.type-takeaway {
+  background: var(--color-green-100);
+  color: var(--color-success-2);
+}
+
+.note-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.note-tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.note-date {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+mark {
+  background: var(--color-focus-yellow);
+  color: var(--color-gray-900);
+  border-radius: var(--radius-xs);
+  padding: 0 2px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 40px;
+  font-size: 0.9375rem;
+}
+
+.insight-builder {
+  border: 1px dashed var(--color-gray-536);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.insight-builder-row {
+  display: flex;
+  gap: 8px;
+}
+
+.insight-builder-row select {
+  flex-shrink: 0;
+  padding: 0 10px;
+  border: 1px solid var(--color-gray-600);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.insight-builder-row input {
+  flex: 1;
+}
+
+.insight-builder-row button {
+  flex-shrink: 0;
+  min-height: 2.25rem;
+  padding: 0.125rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--card-bg);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.insight-builder-row button:hover {
+  background: var(--accent-soft);
+}
+
+.insight-pending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insight-pending-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+.insight-pending-item .insight-remove-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.9375rem;
+  border-radius: var(--radius-xs);
+}
+
+.insight-pending-item .insight-remove-btn:hover {
+  color: var(--color-error-1);
+}
+
+.note-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-edit-form input,
+.note-edit-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--color-gray-600);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  resize: vertical;
+}
+
+.note-edit-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.note-edit-actions button {
+  min-height: 2.25rem;
+  padding: 0.125rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--card-bg);
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.note-edit-actions button:hover {
+  background: var(--accent-soft);
+}
+
+.note-edit-actions button.primary {
+  background: var(--accent-fill);
+  border: 4px double rgba(0, 0, 0, 0);
+  color: var(--color-white);
+}
+
+.note-edit-actions button.primary:hover {
+  background: var(--accent-fill-hover);
+}
